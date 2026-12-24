@@ -70,6 +70,7 @@ jobs:
           [
             pretender-only,
             msw-only,
+            msw-3,
             ember-lts-5.12,
             ember-6.4,
             ember-default-with-jquery,
@@ -100,7 +101,6 @@ jobs:
           EMBER_TRY_SCENARIO: ${{ matrix.ember-try-scenario }}
         run: pnpm ember try:one $EMBER_TRY_SCENARIO
         working-directory: test-app
-        continue-on-error: ${{ matrix.allow-failure }}
 
   floating-dependencies:
     name: Floating Dependencies

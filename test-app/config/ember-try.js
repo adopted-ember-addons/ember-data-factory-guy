@@ -20,6 +20,17 @@ module.exports = async function () {
         },
       },
       {
+        name: 'msw-3',
+        env: {
+          INTERCEPTOR: 'msw',
+        },
+        npm: {
+          devDependencies: {
+            msw: '^3.0.13',
+          },
+        },
+      },
+      {
         name: 'pretender-only',
         env: {
           INTERCEPTOR: 'pretender',

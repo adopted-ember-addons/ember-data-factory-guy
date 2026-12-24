@@ -49,9 +49,6 @@
       "@embroider/addon-dev": "8.0.1",
       "testem": "3.18.0"
     },
-    "patchedDependencies": {
-      "active-model-adapter": "patches/active-model-adapter.patch"
-    },
     "onlyBuiltDependencies": [
       "core-js",
       "fsevents",

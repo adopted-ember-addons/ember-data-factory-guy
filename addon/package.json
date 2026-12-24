@@ -44,6 +44,7 @@
     "@babel/core": "^7.29.6",
     "@babel/plugin-proposal-decorators": "^7.29.0",
     "@babel/plugin-transform-class-properties": "^7.28.6",
+    "@ember-data/adapter": "^3.28.13",
     "@ember-data/model": "^3.28.13",
     "@ember-data/serializer": "^3.28.13",
     "@ember-data/store": "^3.28.13",
@@ -51,7 +52,7 @@
     "@ember/test-helpers": "^2.9.6",
     "@embroider/addon-dev": "^8.0.1",
     "@rollup/plugin-babel": "^7.0.0",
-    "active-model-adapter": "^4.0.1",
+    "active-model-adapter": "^5.0.0",
     "ember-inflector": "^4.0.3",
     "msw": "^2.14.3",
     "pretender": "^3.4.7",
@@ -64,9 +65,9 @@
     "@ember-data/store": ">= 3.28",
     "@ember/string": ">= 3.0.0",
     "@ember/test-helpers": ">= 3",
-    "active-model-adapter": "^4.0.0",
+    "active-model-adapter": "^4.0.0 || ^5.0.0",
     "ember-inflector": ">= 4.0.1",
-    "msw": "^2.10.2",
+    "msw": "^2.10.2 || ^3.0.0",
     "pretender": "^3.4.3"
   },
   "peerDependenciesMeta": {

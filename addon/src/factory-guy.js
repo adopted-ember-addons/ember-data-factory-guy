@@ -455,10 +455,11 @@ class FactoryGuy {
       this._cacheOnlyOriginalAdapterFor = null;
     }
     this.store = null;
-    this.requestManager?.stop();
+    const stopped = this.requestManager?.stop();
     this.requestManager = null;
     this.fixtureBuilderFactory = null;
     this.resetDefinitions();
+    return stopped;
   }
 
   /**
