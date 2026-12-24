@@ -46,8 +46,7 @@
       ]
     },
     "overrides": {
-      "@embroider/addon-dev": "8.0.1",
-      "testem": "3.18.0"
+      "@embroider/addon-dev": "8.0.1"
     },
     "onlyBuiltDependencies": [
       "core-js",
