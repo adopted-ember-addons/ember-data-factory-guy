@@ -7,6 +7,17 @@ import FactoryGuy, {
 
 const tick = () => new Promise((resolve) => setTimeout(resolve));
 
+async function assertSettlesWithWorker(assert, stopped, worker) {
+  let settled = false;
+  const done = stopped.then(() => (settled = true));
+  await tick();
+  assert.false(settled, 'pending until the worker has stopped');
+
+  worker.finishStop();
+  await done;
+  assert.true(settled);
+}
+
 module('Unit | RequestManager | stop', function (hooks) {
   setupTest(hooks);
 
@@ -53,19 +64,18 @@ module('Unit | RequestManager | stop', function (hooks) {
     return worker;
   }
 
-  test('FactoryGuy.reset returns what the request manager stop returns', async function (assert) {
+  test('FactoryGuy.reset returns a promise for the request manager stop', async function (assert) {
+    assert.expect(3);
     const worker = fakeWorker({ readyState: 1 });
     FactoryGuy.setRequestManager(new RequestManagerMSW(worker));
 
     const stopped = FactoryGuy.reset();
-    assert.strictEqual(stopped, worker.stopped);
     assert.strictEqual(FactoryGuy.requestManager, null);
-
-    worker.finishStop();
-    await stopped;
+    await assertSettlesWithWorker(assert, stopped, worker);
   });
 
   test('setupFactoryGuy afterEach waits for the request manager to stop', async function (assert) {
+    assert.expect(2);
     const worker = fakeWorker({ readyState: 1 });
     let afterEach;
     setupFactoryGuy({
@@ -74,11 +84,7 @@ module('Unit | RequestManager | stop', function (hooks) {
     });
     FactoryGuy.setRequestManager(new RequestManagerMSW(worker));
 
-    const stopped = afterEach();
-    assert.strictEqual(stopped, worker.stopped);
-
-    worker.finishStop();
-    await stopped;
+    await assertSettlesWithWorker(assert, afterEach(), worker);
   });
 
   test('a new MSW request manager does not start before the previous one has stopped', async function (assert) {
@@ -121,30 +127,18 @@ module('Unit | RequestManager | stop', function (hooks) {
     assert.deepEqual(worker.calls, ['stop']);
   });
 
-  test('a stop that never settles only delays the next start, and warns', async function (assert) {
-    assert.expect(4);
+  test('a stop that never settles rejects, and the next start then proceeds', async function (assert) {
     assert.timeout(1000);
     RequestManagerMSW.stopTimeout = 20;
-    const warn = console.warn;
-    const warnings = [];
-    console.warn = (message) => warnings.push(message);
+    const stuck = new RequestManagerMSW(fakeWorker({ readyState: 1 }));
+    const stopping = stuck.stop();
 
-    try {
-      const stuck = new RequestManagerMSW(fakeWorker({ readyState: 1 }));
-      stuck.stop();
+    const worker = fakeWorker();
+    const starting = new RequestManagerMSW(worker).start();
 
-      const worker = fakeWorker();
-      await new RequestManagerMSW(worker).start();
-      assert.deepEqual(worker.calls, ['start']);
-      assert.strictEqual(warnings.length, 1);
-      assert.true(warnings[0]?.includes('npx msw init'));
-
-      await new RequestManagerMSW(fakeWorker()).start();
-      await stuck.stop();
-      assert.strictEqual(warnings.length, 1, 'the stuck stop is forgotten');
-    } finally {
-      console.warn = warn;
-    }
+    await assert.rejects(stopping, /npx msw init <PUBLIC_DIR>/);
+    await starting;
+    assert.deepEqual(worker.calls, ['start']);
   });
 
   test('a stop during an unfinished start stops the worker once started', async function (assert) {

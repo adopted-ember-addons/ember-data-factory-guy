@@ -14,31 +14,24 @@ import RequestManager, {
 // registration, so a start must not overlap the previous stop
 let pendingStop;
 
-// A stale mockServiceWorker.js never confirms a stop, so the wait is bounded
-async function waitForPendingStop(timeout) {
-  const waitingFor = pendingStop;
-  if (!waitingFor) return;
-
-  let timer;
-  const timedOut = await Promise.race([
-    waitingFor,
-    new Promise((resolve) => {
-      timer = setTimeout(resolve, timeout, true);
-    }),
-  ]);
-  clearTimeout(timer);
-
-  if (pendingStop !== waitingFor) return;
-  pendingStop = undefined;
-  if (timedOut) {
-    console.warn(
-      `[ember-data-factory-guy] The previous MSW worker did not stop within ${timeout}ms, so the next one is starting anyway. If this repeats, mockServiceWorker.js is probably out of date: run 'npx msw init <PUBLIC_DIR>'.`,
-    );
-  }
+// A stale mockServiceWorker.js never confirms a stop
+function rejectAfter(stopped, timeout) {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => {
+      reject(
+        new Error(
+          `[ember-data-factory-guy] The MSW worker did not stop within ${timeout}ms. mockServiceWorker.js is probably out of date: run 'npx msw init <PUBLIC_DIR>'.`,
+        ),
+      );
+    }, timeout);
+    Promise.resolve(stopped)
+      .finally(() => clearTimeout(timer))
+      .then(resolve, reject);
+  });
 }
 
 export default class RequestManagerMSW extends RequestManager {
-  // shorter than common test timeouts, so the warning appears before a failure
+  // shorter than common test timeouts, so this error is the one reported
   static stopTimeout = 1500;
 
   _settings = {
@@ -128,14 +121,18 @@ export default class RequestManagerMSW extends RequestManager {
   }
 
   async _startWorker() {
-    await waitForPendingStop(RequestManagerMSW.stopTimeout);
+    await pendingStop;
     if (this.worker.readyState === 1) return;
     await this.worker.start({ quiet: this._settings.quiet });
   }
 
   _stopWorker() {
     const stopped = this.worker.stop();
-    pendingStop = Promise.resolve(stopped).catch(() => {});
-    return stopped;
+    // msw 2 stops synchronously
+    if (typeof stopped?.then !== 'function') return stopped;
+
+    const bounded = rejectAfter(stopped, RequestManagerMSW.stopTimeout);
+    pendingStop = bounded.catch(() => {});
+    return bounded;
   }
 }
