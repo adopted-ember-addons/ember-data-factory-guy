@@ -8,3 +8,8 @@ onlyBuiltDependencies:
 autoInstallPeers: false
 strictPeerDependencies: false
 resolvePeersFromWorkspaceRoot: false
+# test-app must resolve the addon's peers from its own dependencies, as a consuming
+# app does; a symlinked addon bundles a second copy of active-model-adapter.
+dedupeInjectedDeps: false
+syncInjectedDepsAfterScripts:
+  - build

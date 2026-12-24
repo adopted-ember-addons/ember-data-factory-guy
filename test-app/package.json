@@ -31,6 +31,11 @@
     "lint:js:fix": "pnpm -w eslint ./test-app --fix",
     "lint:hbs": "pnpm -w ember-template-lint ./test-app"
   },
+  "dependenciesMeta": {
+    "ember-data-factory-guy": {
+      "injected": true
+    }
+  },
   "devDependencies": {
     "@babel/core": "^7.29.6",
     "@ember/optional-features": "^3.0.0",
@@ -42,7 +47,7 @@
     "@glimmer/component": "^1.1.2",
     "@glimmer/tracking": "^1.1.2",
     "@warp-drive/build-config": "^5.8.2",
-    "active-model-adapter": "^4.0.1",
+    "active-model-adapter": "^5.0.0",
     "ember-auto-import": "^2.13.1",
     "ember-cli": "~6.4.0",
     "ember-cli-babel": "^8.3.1",
