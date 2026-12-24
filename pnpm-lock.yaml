@@ -8,11 +8,6 @@ overrides:
   '@embroider/addon-dev': 8.0.1
   testem: 3.18.0
 
-patchedDependencies:
-  active-model-adapter:
-    hash: 170b0de00020ac233193286cea95b0d5133c0cf67c3246df6e03bce4fd89bb9e
-    path: patches/active-model-adapter.patch
-
 importers:
 
   .:
@@ -93,6 +88,9 @@ importers:
       '@babel/plugin-transform-class-properties':
         specifier: ^7.28.6
         version: 7.28.6(@babel/core@7.29.6)
+      '@ember-data/adapter':
+        specifier: ^3.28.13
+        version: 3.28.13(@babel/core@7.29.6)
       '@ember-data/model':
         specifier: ^3.28.13
         version: 3.28.13(@babel/core@7.29.6)
@@ -115,8 +113,8 @@ importers:
         specifier: ^7.0.0
         version: 7.0.0(@babel/core@7.29.6)(rollup@4.60.3)
       active-model-adapter:
-        specifier: ^4.0.1
-        version: 4.0.1(patch_hash=170b0de00020ac233193286cea95b0d5133c0cf67c3246df6e03bce4fd89bb9e)(ember-source@4.12.4(@babel/core@7.29.6)(@glimmer/component@1.1.2(@babel/core@7.29.6))(webpack@5.106.2))(webpack@5.106.2)
+        specifier: ^5.0.0
+        version: 5.0.0(@babel/core@7.29.6)(@ember-data/adapter@3.28.13(@babel/core@7.29.6))(@ember-data/model@3.28.13(@babel/core@7.29.6))(@ember-data/serializer@3.28.13(@babel/core@7.29.6))(@ember-data/store@3.28.13(@babel/core@7.29.6))
       ember-inflector:
         specifier: ^4.0.3
         version: 4.0.3(ember-source@4.12.4(@babel/core@7.29.6)(@glimmer/component@1.1.2(@babel/core@7.29.6))(webpack@5.106.2))
@@ -134,6 +132,9 @@ importers:
         version: 5.106.2
 
   test-app:
+    dependenciesMeta:
+      ember-data-factory-guy:
+        injected: true
     devDependencies:
       '@babel/core':
         specifier: ^7.29.6
@@ -166,8 +167,8 @@ importers:
         specifier: ^5.8.2
         version: 5.8.2(@babel/core@7.29.6)
       active-model-adapter:
-        specifier: ^4.0.1
-        version: 4.0.1(patch_hash=170b0de00020ac233193286cea95b0d5133c0cf67c3246df6e03bce4fd89bb9e)(ember-source@4.12.4(@babel/core@7.29.6)(@glimmer/component@1.1.2(@babel/core@7.29.6))(webpack@5.106.2))(webpack@5.106.2)
+        specifier: ^5.0.0
+        version: 5.0.0(bae5d0d8b81b5da2a50e4748a5f87222)
       ember-auto-import:
         specifier: ^2.13.1
         version: 2.13.1(webpack@5.106.2)
@@ -188,7 +189,7 @@ importers:
         version: 5.3.13(@babel/core@7.29.6)(@ember/string@3.1.1)(@ember/test-helpers@5.4.2(@babel/core@7.29.6))(@ember/test-waiters@4.1.1(@babel/core@7.29.6))(ember-inflector@6.0.0(@babel/core@7.29.6))(ember-source@4.12.4(@babel/core@7.29.6)(@glimmer/component@1.1.2(@babel/core@7.29.6))(webpack@5.106.2))(qunit@2.25.0)
       ember-data-factory-guy:
         specifier: workspace:*
-        version: link:../addon
+        version: file:addon(1395ca793304eed35c07b3880a481e3d)
       ember-inflector:
         specifier: ^6.0.0
         version: 6.0.0(@babel/core@7.29.6)
@@ -883,6 +884,10 @@ packages:
     resolution: {integrity: sha512-Vd/9EVDiu6PPJt9yAh6roZP6El1xHrdvIVGjyBsHR0RYwNHgL7FJPyIIW4fANJNG6FtyZfvlRPpFI4ZM/lubvw==}
     engines: {node: '>=18'}
 
+  '@ember-data/adapter@3.28.13':
+    resolution: {integrity: sha512-AwLJTs+GvxX72vfP3edV0hoMLD9oPWJNbnqxakXVN9xGTuk6/TeGQLMrVU3222GCoMMNrJ357Nip7kZeFo4IdA==}
+    engines: {node: 12.* || >= 14.*}
+
   '@ember-data/adapter@5.3.13':
     resolution: {integrity: sha512-tXx8XftDEAH/biUPZuWm73x6wPyXDlCf+k3IlgLVoGtY4MtqmX3e44JadhzrflqVcs38Ic2oosWZORP7UJ5wPg==}
     engines: {node: '>= 18.20.8'}
@@ -1037,6 +1042,9 @@ packages:
   '@ember/string@3.1.1':
     resolution: {integrity: sha512-UbXJ+k3QOrYN4SRPHgXCqYIJ+yWWUg1+vr0H4DhdQPTy8LJfyqwZ2tc5uqpSSnEXE+/1KopHBE5J8GDagAg5cg==}
     engines: {node: 12.* || 14.* || >= 16}
+
+  '@ember/string@4.0.1':
+    resolution: {integrity: sha512-VWeng8BSWrIsdPfffOQt/bKwNKJL7+37gPFh/6iZZ9bke+S83kKqkS30poo4bTGfRcMnvAE0ie7txom+iDu81Q==}
 
   '@ember/test-helpers@2.9.6':
     resolution: {integrity: sha512-wUBB8e5nF24XSkl0TlRhHLs+WSf6yHimxDzo7L+a5n7mN5/omEdRkXMlm1qEp8N4+GNWfJKPHg9JTTm+9DA6uw==}
@@ -1921,9 +1929,13 @@ packages:
     engines: {node: '>=0.4.0'}
     hasBin: true
 
-  active-model-adapter@4.0.1:
-    resolution: {integrity: sha512-PGME1jcyJwYIFaVkE4vdDEQBPHRpXvzlHFL2AoRWO5fa2hohWEuxTF/HPzkZgjclnNdlfth00J910SlNQ5s1qA==}
-    engines: {node: 12.* || 14.* || >= 16}
+  active-model-adapter@5.0.0:
+    resolution: {integrity: sha512-3McS2/GFqtXkxHKa5vuiJFl2VRgwxgVjYzNiHFNqDhuLR/1Li3qfTbD9/Naw9tuFUhyd38EhuYeEWtmnV+tu9Q==}
+    peerDependencies:
+      '@ember-data/adapter': '>=3.24.0'
+      '@ember-data/model': '>=3.24.0'
+      '@ember-data/serializer': '>=3.24.0'
+      '@ember-data/store': '>=3.24.0'
 
   agent-base@6.0.2:
     resolution: {integrity: sha512-RZNwNclF7+MS/8bDg70amg32dyeZGZxiDuQmZxKLAlQjr3jGyLx+4Kkk58UO7D2QdgFIQCovuSuZESne6RG6XQ==}
@@ -2615,10 +2627,6 @@ packages:
   common-ancestor-path@1.0.1:
     resolution: {integrity: sha512-L3sHRo1pXXEqX8VU28kfgUY+YGsk09hPqZiZmLacNib6XNTCM8ubYeT7ryXQw8asB1sKgcU5lkB7ONug08aB8w==}
 
-  common-tags@1.8.2:
-    resolution: {integrity: sha512-gk/Z852D2Wtb//0I+kRFNKKE9dIIVirjoqPoA1wJU+XePVXZfGeBpk45+A1rKO4Q43prqWBNY/MiIeRLbPWUaA==}
-    engines: {node: '>=4.0.0'}
-
   commondir@1.0.1:
     resolution: {integrity: sha512-W9pAhw0ja1Edb5GVdIF1mjZw/ASI0AlShXM83UUGe2DVr5TdAPEA1OA8m/g8zWp9x6On7gqufY+FatDbC3MDQg==}
 
@@ -3099,10 +3107,6 @@ packages:
   ember-cli-get-component-path-option@1.0.0:
     resolution: {integrity: sha512-k47TDwcJ2zPideBCZE8sCiShSxQSpebY2BHcX2DdipMmBox5gsfyVrbKJWIHeSTTKyEUgmBIvQkqTOozEziCZA==}
 
-  ember-cli-htmlbars@5.7.2:
-    resolution: {integrity: sha512-Uj6R+3TtBV5RZoJY14oZn/sNPnc+UgmC8nb5rI4P3fR/gYoyTFIZSXiIM7zl++IpMoIrocxOrgt+mhonKphgGg==}
-    engines: {node: 10.* || >= 12.*}
-
   ember-cli-htmlbars@6.3.0:
     resolution: {integrity: sha512-N9Y80oZfcfWLsqickMfRd9YByVcTGyhYRnYQ2XVPVrp6jyUyOeRWmEAPh7ERSXpp8Ws4hr/JB9QVQrn/yZa+Ag==}
     engines: {node: 12.* || 14.* || >= 16}
@@ -3165,6 +3169,27 @@ packages:
   ember-compatibility-helpers@1.2.7:
     resolution: {integrity: sha512-BtkjulweiXo9c3yVWrtexw2dTmBrvavD/xixNC6TKOBdrixUwU+6nuOO9dufDWsMxoid7MvtmDpzc9+mE8PdaA==}
     engines: {node: 10.* || >= 12.*}
+
+  ember-data-factory-guy@file:addon:
+    resolution: {directory: addon, type: directory}
+    engines: {node: 18.* || 20.* || >= 22}
+    peerDependencies:
+      '@ember-data/model': '>= 3.28'
+      '@ember-data/serializer': '>= 3.28'
+      '@ember-data/store': '>= 3.28'
+      '@ember/string': '>= 3.0.0'
+      '@ember/test-helpers': '>= 3'
+      active-model-adapter: ^4.0.0 || ^5.0.0
+      ember-inflector: '>= 4.0.1'
+      msw: ^2.10.2
+      pretender: ^3.4.3
+    peerDependenciesMeta:
+      active-model-adapter:
+        optional: true
+      msw:
+        optional: true
+      pretender:
+        optional: true
 
   ember-data@5.3.13:
     resolution: {integrity: sha512-Jke7Bx45GDrq72Co/eHtOb6wfeyMUAmxKaRhibVrEQqy9jXwFWPKIcPwF20v7oWkO/bBEK2BDpM5enLDiVEmsQ==}
@@ -6217,10 +6242,6 @@ packages:
     resolution: {integrity: sha512-vavAMRXOgBVNF6nyEEmL3DBK19iRpDcoIwW+swQ+CbGiu7lju6t+JklA1MHweoWtadgt4ISVUsXLyDq34ddcwA==}
     engines: {node: '>=4'}
 
-  strip-bom@4.0.0:
-    resolution: {integrity: sha512-3xurFv5tEgii33Zi8Jtp55wEIILR9eh34FAW00PZf+JnSsTmV/ioewSgQl97JHvgjoRGwPShsWm+IdrxB35d0w==}
-    engines: {node: '>=8'}
-
   strip-eof@1.0.0:
     resolution: {integrity: sha512-7FCwGGmx8mD5xQd3RPUvnSpUXHM3BWuzjtpD4TXsfcZ9EL4azvVVUscFYwD9nx8Kh+uCBC00XBtAykoMHwTh8Q==}
     engines: {node: '>=0.10.0'}
@@ -7701,6 +7722,19 @@ snapshots:
 
   '@csstools/css-tokenizer@3.0.4': {}
 
+  '@ember-data/adapter@3.28.13(@babel/core@7.29.6)':
+    dependencies:
+      '@ember-data/private-build-infra': 3.28.13(@babel/core@7.29.6)
+      '@ember-data/store': 3.28.13(@babel/core@7.29.6)
+      '@ember/edition-utils': 1.2.0
+      '@ember/string': 3.1.1
+      ember-cli-babel: 7.26.11
+      ember-cli-test-info: 1.0.0
+      ember-cli-typescript: 4.2.1
+    transitivePeerDependencies:
+      - '@babel/core'
+      - supports-color
+
   '@ember-data/adapter@5.3.13(df1d06a3bdb24ddfb26f6e99a3715da8)':
     dependencies:
       '@ember-data/legacy-compat': 5.3.13(bb8e3c4af63acb4e2371c527d73456be)
@@ -7970,6 +8004,8 @@ snapshots:
       ember-cli-babel: 7.26.11
     transitivePeerDependencies:
       - supports-color
+
+  '@ember/string@4.0.1': {}
 
   '@ember/test-helpers@2.9.6(@babel/core@7.29.6)(ember-source@4.12.4(@babel/core@7.29.6)(@glimmer/component@1.1.2(@babel/core@7.29.6))(webpack@5.106.2))':
     dependencies:
@@ -9013,18 +9049,33 @@ snapshots:
 
   acorn@8.16.0: {}
 
-  active-model-adapter@4.0.1(patch_hash=170b0de00020ac233193286cea95b0d5133c0cf67c3246df6e03bce4fd89bb9e)(ember-source@4.12.4(@babel/core@7.29.6)(@glimmer/component@1.1.2(@babel/core@7.29.6))(webpack@5.106.2))(webpack@5.106.2):
+  active-model-adapter@5.0.0(@babel/core@7.29.6)(@ember-data/adapter@3.28.13(@babel/core@7.29.6))(@ember-data/model@3.28.13(@babel/core@7.29.6))(@ember-data/serializer@3.28.13(@babel/core@7.29.6))(@ember-data/store@3.28.13(@babel/core@7.29.6)):
     dependencies:
-      ember-auto-import: 2.13.1(webpack@5.106.2)
-      ember-cli-babel: 7.26.11
-      ember-cli-htmlbars: 5.7.2
-      ember-cli-typescript: 4.2.1
-      ember-inflector: 4.0.3(ember-source@4.12.4(@babel/core@7.29.6)(@glimmer/component@1.1.2(@babel/core@7.29.6))(webpack@5.106.2))
+      '@ember-data/adapter': 3.28.13(@babel/core@7.29.6)
+      '@ember-data/model': 3.28.13(@babel/core@7.29.6)
+      '@ember-data/serializer': 3.28.13(@babel/core@7.29.6)
+      '@ember-data/store': 3.28.13(@babel/core@7.29.6)
+      '@ember/string': 4.0.1
+      '@embroider/addon-shim': 1.10.2
+      decorator-transforms: 2.3.2(@babel/core@7.29.6)
+      ember-inflector: 6.0.0(@babel/core@7.29.6)
     transitivePeerDependencies:
-      - '@glint/template'
-      - ember-source
+      - '@babel/core'
       - supports-color
-      - webpack
+
+  active-model-adapter@5.0.0(bae5d0d8b81b5da2a50e4748a5f87222):
+    dependencies:
+      '@ember-data/adapter': 5.3.13(df1d06a3bdb24ddfb26f6e99a3715da8)
+      '@ember-data/model': 5.3.13(9ab0899bbb0a51018e58ed162d738f7c)
+      '@ember-data/serializer': 5.3.13(df1d06a3bdb24ddfb26f6e99a3715da8)
+      '@ember-data/store': 5.3.13(@babel/core@7.29.6)(@ember-data/request-utils@5.3.13(@babel/core@7.29.6)(@ember/string@3.1.1)(@warp-drive/core-types@0.0.3(@babel/core@7.29.6))(ember-inflector@6.0.0(@babel/core@7.29.6))(ember-source@4.12.4(@babel/core@7.29.6)(@glimmer/component@1.1.2(@babel/core@7.29.6))(webpack@5.106.2)))(@ember-data/request@5.3.13(@babel/core@7.29.6)(@ember/test-waiters@4.1.1(@babel/core@7.29.6))(@warp-drive/core-types@0.0.3(@babel/core@7.29.6)))(@ember-data/tracking@5.3.13(@babel/core@7.29.6)(@warp-drive/core-types@0.0.3(@babel/core@7.29.6))(ember-source@4.12.4(@babel/core@7.29.6)(@glimmer/component@1.1.2(@babel/core@7.29.6))(webpack@5.106.2)))(@warp-drive/core-types@0.0.3(@babel/core@7.29.6))(ember-source@4.12.4(@babel/core@7.29.6)(@glimmer/component@1.1.2(@babel/core@7.29.6))(webpack@5.106.2))
+      '@ember/string': 4.0.1
+      '@embroider/addon-shim': 1.10.2
+      decorator-transforms: 2.3.2(@babel/core@7.29.6)
+      ember-inflector: 6.0.0(@babel/core@7.29.6)
+    transitivePeerDependencies:
+      - '@babel/core'
+      - supports-color
 
   agent-base@6.0.2:
     dependencies:
@@ -9968,8 +10019,6 @@ snapshots:
 
   common-ancestor-path@1.0.1: {}
 
-  common-tags@1.8.2: {}
-
   commondir@1.0.1: {}
 
   component-emitter@1.3.1: {}
@@ -10392,27 +10441,6 @@ snapshots:
 
   ember-cli-get-component-path-option@1.0.0: {}
 
-  ember-cli-htmlbars@5.7.2:
-    dependencies:
-      '@ember/edition-utils': 1.2.0
-      babel-plugin-htmlbars-inline-precompile: 5.3.1
-      broccoli-debug: 0.6.5
-      broccoli-persistent-filter: 3.1.3
-      broccoli-plugin: 4.0.7
-      common-tags: 1.8.2
-      ember-cli-babel-plugin-helpers: 1.1.1
-      ember-cli-version-checker: 5.1.2
-      fs-tree-diff: 2.0.1
-      hash-for-dep: 1.5.2
-      heimdalljs-logger: 0.1.10
-      json-stable-stringify: 1.3.0
-      semver: 7.8.5
-      silent-error: 1.1.1
-      strip-bom: 4.0.0
-      walk-sync: 2.2.0
-    transitivePeerDependencies:
-      - supports-color
-
   ember-cli-htmlbars@6.3.0:
     dependencies:
       '@ember/edition-utils': 1.2.0
@@ -10689,6 +10717,23 @@ snapshots:
       semver: 5.7.2
     transitivePeerDependencies:
       - '@babel/core'
+      - supports-color
+
+  ember-data-factory-guy@file:addon(1395ca793304eed35c07b3880a481e3d):
+    dependencies:
+      '@ember-data/model': 5.3.13(9ab0899bbb0a51018e58ed162d738f7c)
+      '@ember-data/serializer': 5.3.13(df1d06a3bdb24ddfb26f6e99a3715da8)
+      '@ember-data/store': 5.3.13(@babel/core@7.29.6)(@ember-data/request-utils@5.3.13(@babel/core@7.29.6)(@ember/string@3.1.1)(@warp-drive/core-types@0.0.3(@babel/core@7.29.6))(ember-inflector@6.0.0(@babel/core@7.29.6))(ember-source@4.12.4(@babel/core@7.29.6)(@glimmer/component@1.1.2(@babel/core@7.29.6))(webpack@5.106.2)))(@ember-data/request@5.3.13(@babel/core@7.29.6)(@ember/test-waiters@4.1.1(@babel/core@7.29.6))(@warp-drive/core-types@0.0.3(@babel/core@7.29.6)))(@ember-data/tracking@5.3.13(@babel/core@7.29.6)(@warp-drive/core-types@0.0.3(@babel/core@7.29.6))(ember-source@4.12.4(@babel/core@7.29.6)(@glimmer/component@1.1.2(@babel/core@7.29.6))(webpack@5.106.2)))(@warp-drive/core-types@0.0.3(@babel/core@7.29.6))(ember-source@4.12.4(@babel/core@7.29.6)(@glimmer/component@1.1.2(@babel/core@7.29.6))(webpack@5.106.2))
+      '@ember/string': 3.1.1
+      '@ember/test-helpers': 5.4.2(@babel/core@7.29.6)
+      '@embroider/addon-shim': 1.10.2
+      ember-inflector: 6.0.0(@babel/core@7.29.6)
+      lodash: 4.18.1
+    optionalDependencies:
+      active-model-adapter: 5.0.0(bae5d0d8b81b5da2a50e4748a5f87222)
+      msw: 2.14.3(@types/node@25.6.0)(typescript@5.9.3)
+      pretender: 3.4.7
+    transitivePeerDependencies:
       - supports-color
 
   ember-data@5.3.13(@babel/core@7.29.6)(@ember/string@3.1.1)(@ember/test-helpers@5.4.2(@babel/core@7.29.6))(@ember/test-waiters@4.1.1(@babel/core@7.29.6))(ember-inflector@6.0.0(@babel/core@7.29.6))(ember-source@4.12.4(@babel/core@7.29.6)(@glimmer/component@1.1.2(@babel/core@7.29.6))(webpack@5.106.2))(qunit@2.25.0):
@@ -14271,8 +14316,6 @@ snapshots:
       ansi-regex: 6.2.2
 
   strip-bom@3.0.0: {}
-
-  strip-bom@4.0.0: {}
 
   strip-eof@1.0.0: {}
 
