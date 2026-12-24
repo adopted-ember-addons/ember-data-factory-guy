@@ -45,9 +45,6 @@
         "webpack"
       ]
     },
-    "overrides": {
-      "@embroider/addon-dev": "8.0.1"
-    },
     "onlyBuiltDependencies": [
       "core-js",
       "fsevents",

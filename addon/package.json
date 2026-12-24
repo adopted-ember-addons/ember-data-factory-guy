@@ -50,7 +50,7 @@
     "@ember-data/store": "^3.28.13",
     "@ember/string": "^3.1.1",
     "@ember/test-helpers": "^2.9.6",
-    "@embroider/addon-dev": "^8.0.1",
+    "@embroider/addon-dev": "^8.7.0",
     "@rollup/plugin-babel": "^7.2.1",
     "active-model-adapter": "^5.0.0",
     "ember-inflector": "^4.0.3",
