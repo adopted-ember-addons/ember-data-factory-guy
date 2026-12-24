@@ -17,7 +17,7 @@ import FactoryGuy from 'ember-data-factory-guy';
 
 FactoryGuy.define('<factory_name>', {
   default: {
-    /* default attributes go here */
+    // default attributes go here
   },
 });
 ```
