@@ -37,13 +37,13 @@
     "dist"
   ],
   "dependencies": {
-    "@embroider/addon-shim": "^1.10.2",
+    "@embroider/addon-shim": "^1.11.0",
     "lodash": "^4.18.1"
   },
   "devDependencies": {
-    "@babel/core": "^7.29.6",
-    "@babel/plugin-proposal-decorators": "^7.29.0",
-    "@babel/plugin-transform-class-properties": "^7.28.6",
+    "@babel/core": "^7.29.21",
+    "@babel/plugin-proposal-decorators": "^7.29.17",
+    "@babel/plugin-transform-class-properties": "^7.29.17",
     "@ember-data/adapter": "^3.28.13",
     "@ember-data/model": "^3.28.13",
     "@ember-data/serializer": "^3.28.13",
@@ -51,13 +51,13 @@
     "@ember/string": "^3.1.1",
     "@ember/test-helpers": "^2.9.6",
     "@embroider/addon-dev": "^8.0.1",
-    "@rollup/plugin-babel": "^7.0.0",
+    "@rollup/plugin-babel": "^7.2.1",
     "active-model-adapter": "^5.0.0",
     "ember-inflector": "^4.0.3",
-    "msw": "^2.14.3",
+    "msw": "^2.15.0",
     "pretender": "^3.4.7",
-    "rollup": "^4.60.3",
-    "webpack": "^5.106.2"
+    "rollup": "^4.71.1",
+    "webpack": "^5.114.3"
   },
   "peerDependencies": {
     "@ember-data/model": ">= 3.28",
