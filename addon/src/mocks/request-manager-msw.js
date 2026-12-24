@@ -14,7 +14,33 @@ import RequestManager, {
 // registration, so a start must not overlap the previous stop
 let pendingStop;
 
+// A stale mockServiceWorker.js never confirms a stop, so the wait is bounded
+async function waitForPendingStop(timeout) {
+  const waitingFor = pendingStop;
+  if (!waitingFor) return;
+
+  let timer;
+  const timedOut = await Promise.race([
+    waitingFor,
+    new Promise((resolve) => {
+      timer = setTimeout(resolve, timeout, true);
+    }),
+  ]);
+  clearTimeout(timer);
+
+  if (pendingStop !== waitingFor) return;
+  pendingStop = undefined;
+  if (timedOut) {
+    console.warn(
+      `[ember-data-factory-guy] The previous MSW worker did not stop within ${timeout}ms, so the next one is starting anyway. If this repeats, mockServiceWorker.js is probably out of date: run 'npx msw init <PUBLIC_DIR>'.`,
+    );
+  }
+}
+
 export default class RequestManagerMSW extends RequestManager {
+  // shorter than common test timeouts, so the warning appears before a failure
+  static stopTimeout = 1500;
+
   _settings = {
     delay: 0,
     quiet: true, // quiet by default makes tests a lot faster
@@ -77,12 +103,37 @@ export default class RequestManagerMSW extends RequestManager {
   // readyState only exists on msw 3, which rejects a redundant start or stop
   // where msw 2 merely warns
   async start() {
-    await pendingStop;
+    const starting = this._startWorker();
+    this._starting = starting;
+    try {
+      await starting;
+    } finally {
+      if (this._starting === starting) this._starting = undefined;
+    }
+  }
+
+  stop() {
+    // msw 3 drops or half applies a stop made while its worker is starting
+    if (this._starting && this.worker.readyState !== undefined) {
+      const stopAfterStart = () => {
+        // returning pendingStop here would make this promise wait on itself
+        if (this.worker.readyState !== 0) return this._stopWorker();
+      };
+      const stopped = this._starting.then(stopAfterStart, stopAfterStart);
+      pendingStop = stopped.catch(() => {});
+      return stopped;
+    }
+    if (this.worker.readyState === 0) return pendingStop;
+    return this._stopWorker();
+  }
+
+  async _startWorker() {
+    await waitForPendingStop(RequestManagerMSW.stopTimeout);
     if (this.worker.readyState === 1) return;
     await this.worker.start({ quiet: this._settings.quiet });
   }
-  stop() {
-    if (this.worker.readyState === 0) return pendingStop;
+
+  _stopWorker() {
     const stopped = this.worker.stop();
     pendingStop = Promise.resolve(stopped).catch(() => {});
     return stopped;
