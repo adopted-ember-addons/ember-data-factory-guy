@@ -73,10 +73,10 @@ const worker = setupWorker();
 new RequestManagerMSW(worker);
 ```
 
+Depending on how advanced your needs are, you may want to write your own equivalent to `setupFactoryGuy()` test helper.
+
 ### MSW 3
 
 Both msw 2 and msw 3 are supported. The `mockServiceWorker.js` served by your app must come from the installed msw version, and msw 3 no longer refreshes it on install, so run `npx msw init <PUBLIC_DIR>` after upgrading. A worker left over from msw 2 never confirms that it has stopped, so test teardown times out.
 
 msw 3 stops its worker asynchronously. `FactoryGuy.reset()` returns the promise from your request manager's `stop()`, so return or await it if you write your own teardown, and return the worker's `stop()` result from a `RequestManagerMSW` subclass that overrides `stop()`.
-
-Depending on how advanced your needs are, you may want to write your own equivalent to `setupFactoryGuy()` test helper.
