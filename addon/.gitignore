@@ -31,3 +31,6 @@ jsconfig.json
 
 /factory_guy_presentation
 /factory_guy_presents
+
+# copied from the repository root by prepack
+/README.md
