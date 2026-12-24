@@ -16,13 +16,9 @@
   },
   "license": "MIT",
   "author": "Daniel Sudol <dansudol@yahoo.com>",
-  "main": "index.js",
-  "directories": {
-    "doc": "doc",
-    "test": "tests"
-  },
   "scripts": {
     "build": "rollup --config",
+    "prepack": "cp ../README.md .",
     "prepublishOnly": "rollup --config",
     "start": "rollup --config --watch",
     "lint": "npm-run-all --aggregate-output --continue-on-error --parallel \"lint:!(fix)\"",
@@ -37,6 +33,7 @@
   },
   "files": [
     "addon-main.js",
+    "blueprints",
     "dist"
   ],
   "dependencies": {

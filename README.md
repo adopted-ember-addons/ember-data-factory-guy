@@ -38,8 +38,8 @@ Visit the EmberJS Community on [Discord](https://discord.com/channels/4804627597
 
 ## Contributing
 
-see [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`RELEASE.md`](RELEASE.md)
+see [`CONTRIBUTING.md`](https://github.com/adopted-ember-addons/ember-data-factory-guy/blob/master/CONTRIBUTING.md) and [`RELEASE.md`](https://github.com/adopted-ember-addons/ember-data-factory-guy/blob/master/RELEASE.md)
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
+This project is licensed under the [MIT License](https://github.com/adopted-ember-addons/ember-data-factory-guy/blob/master/LICENSE.md).
