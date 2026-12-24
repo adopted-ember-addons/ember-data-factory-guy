@@ -65,7 +65,8 @@ export default class RequestManagerMSW extends RequestManager {
     if (macroCondition(dependencySatisfies('msw', '^3.0.0'))) {
       ({ http } = importSync('msw/http'));
       ({ delay } = importSync('msw/utils/delay'));
-    } else {
+    } else if (macroCondition(dependencySatisfies('msw', '*'))) {
+      // unguarded, this breaks Embroider builds of apps without msw
       ({ http, delay } = importSync('msw'));
     }
 
