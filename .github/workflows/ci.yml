@@ -70,6 +70,7 @@ jobs:
           [
             pretender-only,
             msw-only,
+            msw-3,
             ember-lts-5.12,
             ember-6.4,
             ember-default-with-jquery,

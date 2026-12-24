@@ -84,6 +84,6 @@ export function setupFactoryGuy(hooks, requestManager) {
   });
 
   hooks.afterEach(function () {
-    FactoryGuy.reset();
+    return FactoryGuy.reset();
   });
 }

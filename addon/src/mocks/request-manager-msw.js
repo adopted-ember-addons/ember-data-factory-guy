@@ -10,6 +10,10 @@ import RequestManager, {
   assignMockId,
 } from './request-manager';
 
+// msw 3 stops asynchronously, and its workers share one service worker
+// registration, so a start must not overlap the previous stop
+let pendingStop;
+
 export default class RequestManagerMSW extends RequestManager {
   _settings = {
     delay: 0,
@@ -37,7 +41,14 @@ export default class RequestManagerMSW extends RequestManager {
   }
 
   addHandler(handler) {
-    const { http, delay } = importSync('msw');
+    let http, delay;
+    // msw 3 documents these subpaths as their home; msw 2 only has the root
+    if (macroCondition(dependencySatisfies('msw', '^3.0.0'))) {
+      ({ http } = importSync('msw/http'));
+      ({ delay } = importSync('msw/utils/delay'));
+    } else {
+      ({ http, delay } = importSync('msw'));
+    }
 
     let { type, url } = getTypeUrl(handler),
       key = getKey(type, url),
@@ -63,10 +74,17 @@ export default class RequestManagerMSW extends RequestManager {
     assignMockId(type, url, index, handler);
   }
 
+  // readyState only exists on msw 3, which rejects a redundant start or stop
+  // where msw 2 merely warns
   async start() {
+    await pendingStop;
+    if (this.worker.readyState === 1) return;
     await this.worker.start({ quiet: this._settings.quiet });
   }
   stop() {
-    this.worker.stop();
+    if (this.worker.readyState === 0) return pendingStop;
+    const stopped = this.worker.stop();
+    pendingStop = Promise.resolve(stopped).catch(() => {});
+    return stopped;
   }
 }
