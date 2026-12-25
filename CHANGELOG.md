@@ -1,5 +1,33 @@
 # Changelog
 
+## Release (2026-12-25)
+
+* ember-data-factory-guy 8.1.0 (minor)
+
+#### :rocket: Enhancement
+* `ember-data-factory-guy`
+  * [#569](https://github.com/adopted-ember-addons/ember-data-factory-guy/pull/569) Support msw 3 ([@mfeckie](https://github.com/mfeckie))
+  * [#568](https://github.com/adopted-ember-addons/ember-data-factory-guy/pull/568) Support active-model-adapter 5 ([@mfeckie](https://github.com/mfeckie))
+
+#### :bug: Bug Fix
+* `ember-data-factory-guy`
+  * [#571](https://github.com/adopted-ember-addons/ember-data-factory-guy/pull/571) Fix Embroider and Vite builds of apps without msw ([@mfeckie](https://github.com/mfeckie))
+  * [#567](https://github.com/adopted-ember-addons/ember-data-factory-guy/pull/567) Publish the blueprints and README with the package ([@mfeckie](https://github.com/mfeckie))
+  * [#563](https://github.com/adopted-ember-addons/ember-data-factory-guy/pull/563) Fix bugs and design issues found in audit ([@mfeckie](https://github.com/mfeckie))
+
+#### :house: Internal
+* Other
+  * [#572](https://github.com/adopted-ember-addons/ember-data-factory-guy/pull/572) Bring active-model-adapter 5 support (#568) to master ([@mfeckie](https://github.com/mfeckie))
+  * [#562](https://github.com/adopted-ember-addons/ember-data-factory-guy/pull/562) update release-plan workflows ([@mansona](https://github.com/mansona))
+  * [#561](https://github.com/adopted-ember-addons/ember-data-factory-guy/pull/561) Update create pull request ([@mfeckie](https://github.com/mfeckie))
+* `ember-data-factory-guy`
+  * [#570](https://github.com/adopted-ember-addons/ember-data-factory-guy/pull/570) Refresh dependencies within their current majors ([@mfeckie](https://github.com/mfeckie))
+  * [#560](https://github.com/adopted-ember-addons/ember-data-factory-guy/pull/560) Dev/dependency updates ([@mfeckie](https://github.com/mfeckie))
+
+#### Committers: 2
+- Chris Manson ([@mansona](https://github.com/mansona))
+- Martin Feckie ([@mfeckie](https://github.com/mfeckie))
+
 ## v8.0.1 (2025-06-25)
 
 * ember-data-factory-guy 8.0.1 (patch)

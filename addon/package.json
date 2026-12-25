@@ -1,6 +1,6 @@
 {
   "name": "ember-data-factory-guy",
-  "version": "8.0.1",
+  "version": "8.1.0",
   "description": "Factories for testing Ember applications using EmberData",
   "keywords": [
     "ember-addon",
